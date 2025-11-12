@@ -1,0 +1,53 @@
+{
+  // ===========================================================
+  // Cloudflare Worker Configuration
+  // Project : email-indexer-v2
+  // Version : Stable (ES Module)
+  // Author  : GPT-5 (for RND Cloud Integration)
+  // Updated : 2025-11-12
+  // ===========================================================
+
+  "name": "email-indexer-v2",
+  "main": "src/index.mjs",
+  "compatibility_date": "2025-11-12",
+
+  "account_id": "b8bfa112ce682035ca7309c5346e8649",
+
+  "vars": {
+    "ADMIN_API_KEY": "officialMY"
+  },
+
+  "r2_buckets": [
+    {
+      "binding": "R2_BUCKET",
+      "bucket_name": "data-arkib"
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DATA_D1",
+      "database_name": "autoimport_db",
+      "database_id": "f07efed7-c534-48ca-b7f8-a34eb62fcc1c"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "CHECKPOINT_KV",
+      "id": "e7f53d854ace4152bbdcac8dc6bfd3db"
+    }
+  ],
+
+  "triggers": {
+    "crons": ["0 */2 * * *"]
+  },
+
+  "observability": {
+    "enabled": true
+  },
+
+  "build": {
+    "command": "echo 'Build complete (ESM mode)'"
+  }
+}
